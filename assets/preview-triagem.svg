@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 460" width="720" height="460" role="img" aria-label="Ilustração do painel JEF 360 com dados estritamente fictícios">
+  <rect width="720" height="460" rx="16" fill="#0f172a"/>
+  <!-- Barra superior -->
+  <rect x="0" y="0" width="720" height="56" rx="16" fill="#0f2942"/>
+  <rect x="0" y="40" width="720" height="16" fill="#0f2942"/>
+  <circle cx="32" cy="28" r="14" fill="#1e3a5f" stroke="#fbbf24" stroke-width="2.5"/>
+  <text x="32" y="32" text-anchor="middle" font-family="Segoe UI, sans-serif" font-weight="800" font-size="9" fill="#ffffff">360</text>
+  <text x="58" y="25" font-family="Segoe UI, sans-serif" font-weight="700" font-size="13" fill="#ffffff">JEF 360 • Triagem Inteligente</text>
+  <text x="58" y="41" font-family="monospace" font-size="11" fill="#7dd3fc">0000000-00.2026.4.01.0000 (Processo Fictício)</text>
+  <rect x="525" y="15" width="175" height="26" rx="6" fill="#13355b" stroke="#38bdf8" stroke-width="1"/>
+  <text x="612" y="32" text-anchor="middle" font-family="Segoe UI, sans-serif" font-weight="700" font-size="10.5" fill="#bae6fd">OCR + Regras Locais</text>
+
+  <!-- Cartão Resumo -->
+  <rect x="20" y="72" width="680" height="118" rx="10" fill="#1e293b" stroke="#334155"/>
+  <rect x="34" y="86" width="150" height="22" rx="5" fill="#7f1d1d" stroke="#ef4444"/>
+  <text x="109" y="101" text-anchor="middle" font-family="Segoe UI, sans-serif" font-weight="700" font-size="10" fill="#fecaca">Tutela Urgente Requerida</text>
+  <rect x="194" y="86" width="165" height="22" rx="5" fill="#0c4a6e" stroke="#38bdf8"/>
+  <text x="276" y="101" text-anchor="middle" font-family="Segoe UI, sans-serif" font-weight="700" font-size="10" fill="#bae6fd">BPC Pessoa com Deficiência</text>
+  <rect x="369" y="86" width="145" height="22" rx="5" fill="#1e293b" stroke="#64748b"/>
+  <text x="441" y="101" text-anchor="middle" font-family="Segoe UI, sans-serif" font-weight="700" font-size="10" fill="#e2e8f0">Município: Exemplo/AM</text>
+  <text x="684" y="101" text-anchor="end" font-family="monospace" font-weight="700" font-size="12" fill="#fde047">R$ 25.000,00</text>
+
+  <text x="34" y="132" font-family="Segoe UI, sans-serif" font-size="11" fill="#94a3b8">Estado: <tspan font-weight="700" fill="#e2e8f0">Aguardando Revisão Humana</tspan></text>
+  <text x="684" y="132" text-anchor="end" font-family="Segoe UI, sans-serif" font-size="11" fill="#94a3b8">Progresso real: 10 de 10 (100%)</text>
+  <rect x="34" y="144" width="650" height="8" rx="4" fill="#0f172a"/>
+  <rect x="34" y="144" width="650" height="8" rx="4" fill="#38bdf8"/>
+  <text x="34" y="174" font-family="Segoe UI, sans-serif" font-size="10.5" fill="#34d399">✓ Assunto TPU CNJ sugerido: [11946] Benefício Assistencial › Pessoa com Deficiência</text>
+
+  <!-- Cards Inferiores -->
+  <rect x="20" y="206" width="330" height="230" rx="10" fill="#1e293b" stroke="#334155"/>
+  <text x="36" y="232" font-family="Segoe UI, sans-serif" font-weight="700" font-size="12" fill="#ffffff">Checklist Assistido</text>
+  <rect x="36" y="248" width="298" height="36" rx="6" fill="#0f172a"/>
+  <text x="48" y="270" font-family="Segoe UI, sans-serif" font-size="11" fill="#34d399">✓ Petição Inicial e Procuração verificadas</text>
+  <rect x="36" y="294" width="298" height="36" rx="6" fill="#0f172a"/>
+  <text x="48" y="316" font-family="Segoe UI, sans-serif" font-size="11" fill="#34d399">✓ CadÚnico atualizado (&lt; 24 meses)</text>
+  <rect x="36" y="340" width="298" height="36" rx="6" fill="#0f172a"/>
+  <text x="48" y="362" font-family="Segoe UI, sans-serif" font-size="11" fill="#fbbf24">! Conferência de prevenção pendente de validação</text>
+  <text x="36" y="416" font-family="Segoe UI, sans-serif" font-size="10" fill="#94a3b8">Nenhum ato é gravado no PJe sem confirmação do servidor.</text>
+
+  <rect x="370" y="206" width="330" height="230" rx="10" fill="#1e293b" stroke="#334155"/>
+  <text x="386" y="232" font-family="Segoe UI, sans-serif" font-weight="700" font-size="12" fill="#ffffff">Privacidade, LGPD e Segurança</text>
+  <rect x="386" y="248" width="298" height="36" rx="6" fill="#0f172a"/>
+  <text x="398" y="270" font-family="Segoe UI, sans-serif" font-size="11" fill="#7dd3fc">• Sem rastreamento, anúncios ou comercialização</text>
+  <rect x="386" y="294" width="298" height="36" rx="6" fill="#0f172a"/>
+  <text x="398" y="316" font-family="Segoe UI, sans-serif" font-size="11" fill="#7dd3fc">• Processos sigilosos bloqueados de IA externa</text>
+  <rect x="386" y="340" width="298" height="36" rx="6" fill="#0f172a"/>
+  <text x="398" y="362" font-family="Segoe UI, sans-serif" font-size="11" fill="#7dd3fc">• Anonimização LGPD obrigatória antes de nuvem</text>
+  <text x="386" y="416" font-family="Segoe UI, sans-serif" font-size="10" fill="#94a3b8">Captura ilustrativa gerada com dados 100% fictícios.</text>
+</svg>

@@ -1,0 +1,61 @@
+name: Validar Links e Publicar JEF 360 Site no GitHub Pages
+
+on:
+  push:
+    branches: ['main']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  validate-and-deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout do repositório público
+        uses: actions/checkout@v4
+
+      - name: Validar links internos relativos
+        run: |
+          node -e "
+            const fs = require('fs');
+            const path = require('path');
+            const htmlFiles = fs.readdirSync('.').filter((f) => f.endsWith('.html'));
+            let errors = 0;
+            for (const file of htmlFiles) {
+              const content = fs.readFileSync(file, 'utf8');
+              const refs = [...content.matchAll(/(?:href|src)=\"([^\"]+)\"/g)].map((m) => m[1]);
+              for (const ref of refs) {
+                if (/^(https?:|mailto:|data:|#)/i.test(ref)) continue;
+                const clean = ref.split('#')[0].split('?')[0];
+                if (!clean) continue;
+                if (!fs.existsSync(path.resolve(clean))) {
+                  console.error('Link quebrado em', file, '->', ref);
+                  errors++;
+                }
+              }
+            }
+            if (errors > 0) process.exit(1);
+            console.log('Todos os links internos validados com sucesso em', htmlFiles.length, 'páginas.');
+          "
+
+      - name: Configurar GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Enviar artefato estático
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: '.'
+
+      - name: Publicar no GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

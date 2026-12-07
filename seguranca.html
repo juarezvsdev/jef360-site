@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Segurança da Informação e LGPD — JEF 360</title>
+  <meta name="description" content="Práticas técnicas de segurança da informação, anonimização LGPD, isolamento de sessão e prevenção a prompt injection no JEF 360." />
+  <link rel="icon" type="image/png" href="assets/icon-128.png" />
+  <link rel="stylesheet" href="assets/styles.css" />
+  <script src="config.js"></script>
+  <script src="assets/site.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo principal</a>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="index.html">
+        <img src="assets/icon-128.png" alt="Logo JEF 360" />
+        <span>JEF 360</span>
+      </a>
+      <nav id="nav-links" class="nav-links" aria-label="Navegação principal">
+        <a href="index.html">Início</a>
+        <a href="modulos.html">Módulos</a>
+        <a href="seguranca.html" aria-current="page">Segurança</a>
+        <a href="privacidade.html">Privacidade</a>
+        <a href="termos.html">Termos</a>
+        <a href="changelog.html">Versões</a>
+        <a href="suporte.html">Suporte</a>
+      </nav>
+      <div class="nav-actions">
+        <button id="theme-toggle" type="button" class="btn btn-outline btn-icon" aria-pressed="false">🌙 Modo Escuro</button>
+        <button id="menu-toggle" type="button" class="btn btn-outline btn-icon menu-toggle" aria-expanded="false" aria-controls="nav-links">☰ Menu</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="conteudo" class="section">
+    <div class="container prose">
+      <span class="pill">Manifest V3 • Política de Segurança Auditável</span>
+      <h1>Práticas de Segurança da Informação</h1>
+      <p class="lead">Controles técnicos efetivamente implementados no código do JEF 360.</p>
+
+      <div class="grid-2">
+        <article class="card">
+          <h3>1. Bloqueio Rígido de Processos Sigilosos</h3>
+          <p class="muted">
+            O <code>SecurityPolicyService</code> impede qualquer envio para provedores externos de IA quando <code>secrecyLevel !== 'PUBLICO'</code> (segredo de justiça ou sigilo documental).
+          </p>
+        </article>
+        <article class="card">
+          <h3>2. Anonimização LGPD Obrigatória + EXIF</h3>
+          <p class="muted">
+            Antes de qualquer envio a IA externa autorizada em processo público, o <code>lgpd-anonymizer</code> mascara nomes das partes, CPF, CNPJ, RG/CNH, e-mail, telefone, endereço/CEP, data de nascimento e dados bancários, além de re-codificar imagens em Canvas para remover metadados EXIF. O usuário pode inspecionar tudo pelo botão <em>Mostrar Anonimização</em>.
+          </p>
+        </article>
+        <article class="card">
+          <h3>3. Proteção Contra Prompt Injection</h3>
+          <p class="muted">
+            O <code>PromptInjectionGuard</code> sanitiza textos externos, detecta texto oculto ou microfonte em PDFs e delimita peças não confiáveis com <code>&lt;documento_nao_confiavel&gt;</code>, impedindo que comandos inseridos em petições alterem regras do sistema.
+          </p>
+        </article>
+        <article class="card">
+          <h3>4. Isolamento por Aba e CSP Restritiva</h3>
+          <p class="muted">
+            Manifest V3 com <code>script-src 'self' 'wasm-unsafe-eval'; object-src 'self';</code>, workers locais (PDF.js e Tesseract WASM empacotados na extensão) e isolamento estrito de estado por aba e processo.
+          </p>
+        </article>
+      </div>
+
+      <h2>Dependências Principais Auditadas</h2>
+      <ul>
+        <li><code>react</code> / <code>react-dom</code> e <code>zustand</code> — interface e estado isolado por sessão.</li>
+        <li><code>zod</code> — validação estrita de esquemas de regras, configurações e respostas JSON.</li>
+        <li><code>pdfjs-dist</code> — extração textual local de documentos PDF (com worker local <code>pdf.worker.mjs</code>).</li>
+        <li><code>tesseract.js</code> — OCR local em WASM (com worker e cores locais em <code>tesseract/</code>).</li>
+        <li><code>dexie</code> — cache local opcional em IndexedDB (desligado por padrão).</li>
+      </ul>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div><strong>JEF 360</strong><p class="muted">Versão <span data-config="currentVersion">1.0.0</span></p></div>
+      <div><strong>Documentação</strong><ul class="footer-links"><li><a href="modulos.html">Módulos</a></li><li><a href="seguranca.html">Segurança</a></li><li><a href="suporte.html">Suporte</a></li></ul></div>
+      <div><strong>Conformidade</strong><ul class="footer-links"><li><a href="privacidade.html">Política de Privacidade</a></li><li><a href="termos.html">Termos de Uso</a></li><li><a href="mailto:juarezvs.dev@gmail.com"><span data-config="contactEmail">juarezvs.dev@gmail.com</span></a></li></ul></div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Suporte e Perguntas Frequentes — JEF 360</title>
+  <meta name="description" content="Orientações de instalação, perguntas frequentes e canal de suporte do JEF 360." />
+  <link rel="icon" type="image/png" href="assets/icon-128.png" />
+  <link rel="stylesheet" href="assets/styles.css" />
+  <script src="config.js"></script>
+  <script src="assets/site.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo principal</a>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="index.html">
+        <img src="assets/icon-128.png" alt="Logo JEF 360" />
+        <span>JEF 360</span>
+      </a>
+      <nav id="nav-links" class="nav-links" aria-label="Navegação principal">
+        <a href="index.html">Início</a>
+        <a href="modulos.html">Módulos</a>
+        <a href="seguranca.html">Segurança</a>
+        <a href="privacidade.html">Privacidade</a>
+        <a href="termos.html">Termos</a>
+        <a href="changelog.html">Versões</a>
+        <a href="suporte.html" aria-current="page">Suporte</a>
+      </nav>
+      <div class="nav-actions">
+        <button id="theme-toggle" type="button" class="btn btn-outline btn-icon" aria-pressed="false">🌙 Modo Escuro</button>
+        <button id="menu-toggle" type="button" class="btn btn-outline btn-icon menu-toggle" aria-expanded="false" aria-controls="nav-links">☰ Menu</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="conteudo" class="section">
+    <div class="container prose">
+      <span class="pill">Ajuda e Documentação</span>
+      <h1>Suporte e Perguntas Frequentes</h1>
+
+      <h2 id="instalacao">Como instalar</h2>
+      <ol>
+        <li>Acesse a página da extensão na Chrome Web Store (link atualizado em <code>config.js</code> após publicação).</li>
+        <li>Clique em <strong>Usar no Chrome</strong> (ou no Microsoft Edge com suporte a extensões da Chrome Web Store).</li>
+        <li>Abra um processo no PJe autenticado, clique no ícone do <strong>JEF 360</strong> e abra a <strong>Triagem Inteligente</strong> no Painel Lateral.</li>
+      </ol>
+
+      <h2>Perguntas Frequentes (FAQ)</h2>
+      <h3>O JEF 360 é gratuito?</h3>
+      <p>Sim. É permanentemente gratuito, sem anúncios, sem planos pagos e sem coleta comercial de dados.</p>
+
+      <h3>O JEF 360 envia processos sigilosos para a OpenAI, Gemini ou Claude?</h3>
+      <p><strong>Não.</strong> Processos com segredo de justiça ou sigilo são estritamente bloqueados de qualquer envio para provedores externos em nuvem. Mesmo em processos públicos, o envio só ocorre se o usuário configurar e ativar explicitamente uma chave própria em <em>Assistente IA</em>, com anonimização LGPD obrigatória antes da transmissão.</p>
+
+      <h3>Como limpar os dados locais salvos no navegador?</h3>
+      <p>Acesse o ícone de engrenagem (<strong>Opções</strong>) na extensão e clique em <strong>Limpar Cache Local</strong>. Você também pode desinstalar a extensão a qualquer momento para remover todas as preferências.</p>
+
+      <h2>Contato</h2>
+      <p>
+        Dúvidas técnicas, sugestões ou solicitações de privacidade (LGPD):<br />
+        <a href="mailto:juarezvs.dev@gmail.com"><span data-config="contactEmail">juarezvs.dev@gmail.com</span></a>
+      </p>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div><strong>JEF 360</strong><p class="muted">Versão <span data-config="currentVersion">1.0.0</span></p></div>
+      <div><strong>Documentação</strong><ul class="footer-links"><li><a href="modulos.html">Módulos</a></li><li><a href="seguranca.html">Segurança</a></li><li><a href="suporte.html">Suporte</a></li></ul></div>
+      <div><strong>Conformidade</strong><ul class="footer-links"><li><a href="privacidade.html">Política de Privacidade</a></li><li><a href="termos.html">Termos de Uso</a></li><li><a href="mailto:juarezvs.dev@gmail.com"><span data-config="contactEmail">juarezvs.dev@gmail.com</span></a></li></ul></div>
+    </div>
+  </footer>
+</body>
+</html>

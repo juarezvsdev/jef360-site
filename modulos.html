@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Módulos do Sistema — JEF 360</title>
+  <meta name="description" content="Conheça a plataforma base e o módulo de Triagem Inteligente disponíveis no JEF 360." />
+  <link rel="icon" type="image/png" href="assets/icon-128.png" />
+  <link rel="stylesheet" href="assets/styles.css" />
+  <script src="config.js"></script>
+  <script src="assets/site.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo principal</a>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="index.html">
+        <img src="assets/icon-128.png" alt="Logo JEF 360" />
+        <span>JEF 360</span>
+      </a>
+      <nav id="nav-links" class="nav-links" aria-label="Navegação principal">
+        <a href="index.html">Início</a>
+        <a href="modulos.html" aria-current="page">Módulos</a>
+        <a href="seguranca.html">Segurança</a>
+        <a href="privacidade.html">Privacidade</a>
+        <a href="termos.html">Termos</a>
+        <a href="changelog.html">Versões</a>
+        <a href="suporte.html">Suporte</a>
+      </nav>
+      <div class="nav-actions">
+        <button id="theme-toggle" type="button" class="btn btn-outline btn-icon" aria-pressed="false">🌙 Modo Escuro</button>
+        <button id="menu-toggle" type="button" class="btn btn-outline btn-icon menu-toggle" aria-expanded="false" aria-controls="nav-links">☰ Menu</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="conteudo" class="section">
+    <div class="container">
+      <span class="pill">Arquitetura Modular • Lazy Loading por Aba</span>
+      <h1>Módulos Disponíveis no JEF 360</h1>
+      <p class="lead">Separação estrita entre a plataforma base e os módulos especializados de produtividade.</p>
+
+      <div class="grid-2">
+        <article class="card">
+          <h3>Plataforma Base JEF 360</h3>
+          <ul>
+            <li><strong>Launcher &amp; Side Panel nativo:</strong> abertura integrada ao lado dos autos no PJe sem sobrepor o editor.</li>
+            <li><strong>Isolamento por aba e processo:</strong> cada guia aberta mantém contexto independente.</li>
+            <li><strong>Leitura Silenciosa PJe:</strong> ativa documentos na árvore via requisições na mesma origem autenticada sem navegação brusca.</li>
+            <li><strong>Extração PDF + OCR Seletivo:</strong> extração nativa via <code>pdfjs-dist</code> e OCR em português via <code>tesseract.js</code> WASM.</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <h3>Módulo: Triagem Inteligente (<code>smart-triage</code>)</h3>
+          <ul>
+            <li><strong>Árvore da Petição Inicial e Anexos Filhos:</strong> navegação direta para o documento original no PJe com um clique.</li>
+            <li><strong>Conferência de Assunto TPU / CNJ:</strong> análise da petição inicial e da árvore oficial do CNJ para detectar assuntos genéricos ou incorretos em competência JEF Federal.</li>
+            <li><strong>Etiquetas, Competência e Prevenção:</strong> sugestões de etiquetas, conferência de município/competência e análise contextual de processos citados para prevenção/conexão.</li>
+            <li><strong>Checklist, Certidão e Ato Ordinatório:</strong> validação item a item pelo servidor e geração de minutas para revisão humana.</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div><strong>JEF 360</strong><p class="muted">Versão <span data-config="currentVersion">1.0.0</span></p></div>
+      <div><strong>Documentação</strong><ul class="footer-links"><li><a href="modulos.html">Módulos</a></li><li><a href="seguranca.html">Segurança</a></li><li><a href="suporte.html">Suporte</a></li></ul></div>
+      <div><strong>Conformidade</strong><ul class="footer-links"><li><a href="privacidade.html">Política de Privacidade</a></li><li><a href="termos.html">Termos de Uso</a></li><li><a href="mailto:juarezvs.dev@gmail.com"><span data-config="contactEmail">juarezvs.dev@gmail.com</span></a></li></ul></div>
+    </div>
+  </footer>
+</body>
+</html>

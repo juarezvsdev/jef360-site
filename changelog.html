@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Histórico de Versões — JEF 360</title>
+  <meta name="description" content="Histórico de versões e melhorias implementadas na extensão JEF 360." />
+  <link rel="icon" type="image/png" href="assets/icon-128.png" />
+  <link rel="stylesheet" href="assets/styles.css" />
+  <script src="config.js"></script>
+  <script src="assets/site.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo principal</a>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="index.html">
+        <img src="assets/icon-128.png" alt="Logo JEF 360" />
+        <span>JEF 360</span>
+      </a>
+      <nav id="nav-links" class="nav-links" aria-label="Navegação principal">
+        <a href="index.html">Início</a>
+        <a href="modulos.html">Módulos</a>
+        <a href="seguranca.html">Segurança</a>
+        <a href="privacidade.html">Privacidade</a>
+        <a href="termos.html">Termos</a>
+        <a href="changelog.html" aria-current="page">Versões</a>
+        <a href="suporte.html">Suporte</a>
+      </nav>
+      <div class="nav-actions">
+        <button id="theme-toggle" type="button" class="btn btn-outline btn-icon" aria-pressed="false">🌙 Modo Escuro</button>
+        <button id="menu-toggle" type="button" class="btn btn-outline btn-icon menu-toggle" aria-expanded="false" aria-controls="nav-links">☰ Menu</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="conteudo" class="section">
+    <div class="container prose">
+      <span class="pill">Registro de Evolução</span>
+      <h1>Histórico de Versões</h1>
+
+      <article class="card">
+        <h3>Versão 1.0.0 — Lançamento Inicial Chrome Web Store (Manifest V3)</h3>
+        <p class="muted">Data: <span data-config="privacyPolicyUpdatedAtDisplay">07 de dezembro de 2026</span></p>
+        <ul>
+          <li>Plataforma modular com Launcher, Side Panel nativo e isolamento por aba/processo.</li>
+          <li>Leitura silenciosa de documentos PDF, HTML (<code>frameHtml</code>) e imagens (<code>image.seam</code>) no PJe 1º Grau.</li>
+          <li>OCR seletivo local em português via Tesseract.js WASM empacotado.</li>
+          <li>Motor de Inteligência Operacional com árvore oficial TPU/CNJ para competências de JEF Federal, análise individual de prevenção/conexão e interface integralmente em Português Brasileiro.</li>
+          <li>Aba opcional <em>Assistente IA</em> (ChatGPT, Gemini e Claude) com validação automática de chave, listagem de modelos, bloqueio estrito de sigilo e anonimização LGPD obrigatória.</li>
+        </ul>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div><strong>JEF 360</strong><p class="muted">Versão <span data-config="currentVersion">1.0.0</span></p></div>
+      <div><strong>Documentação</strong><ul class="footer-links"><li><a href="modulos.html">Módulos</a></li><li><a href="seguranca.html">Segurança</a></li><li><a href="suporte.html">Suporte</a></li></ul></div>
+      <div><strong>Conformidade</strong><ul class="footer-links"><li><a href="privacidade.html">Política de Privacidade</a></li><li><a href="termos.html">Termos de Uso</a></li><li><a href="mailto:juarezvs.dev@gmail.com"><span data-config="contactEmail">juarezvs.dev@gmail.com</span></a></li></ul></div>
+    </div>
+  </footer>
+</body>
+</html>

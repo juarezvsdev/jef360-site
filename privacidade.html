@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Política de Privacidade — JEF 360</title>
+  <meta name="description" content="Política de Privacidade oficial do JEF 360 em conformidade com a LGPD (Lei 13.709/2018), sigilo processual e Chrome Web Store User Data Policy." />
+  <link rel="icon" type="image/png" href="assets/icon-128.png" />
+  <link rel="stylesheet" href="assets/styles.css" />
+  <script src="config.js"></script>
+  <script src="assets/site.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo principal</a>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="index.html">
+        <img src="assets/icon-128.png" alt="Logo JEF 360" />
+        <span>JEF 360</span>
+      </a>
+      <nav id="nav-links" class="nav-links" aria-label="Navegação principal">
+        <a href="index.html">Início</a>
+        <a href="modulos.html">Módulos</a>
+        <a href="seguranca.html">Segurança</a>
+        <a href="privacidade.html" aria-current="page">Privacidade</a>
+        <a href="termos.html">Termos</a>
+        <a href="changelog.html">Versões</a>
+        <a href="suporte.html">Suporte</a>
+      </nav>
+      <div class="nav-actions">
+        <button id="theme-toggle" type="button" class="btn btn-outline btn-icon" aria-pressed="false">🌙 Modo Escuro</button>
+        <button id="menu-toggle" type="button" class="btn btn-outline btn-icon menu-toggle" aria-expanded="false" aria-controls="nav-links">☰ Menu</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="conteudo" class="section">
+    <div class="container prose">
+      <span class="pill">Acesso Público • LGPD • Chrome Web Store Limited Use</span>
+      <h1>Política de Privacidade — JEF 360</h1>
+      <p class="muted">
+        Última atualização: <strong data-config="privacyPolicyUpdatedAtDisplay">07 de dezembro de 2026</strong> • Versão da extensão: <strong data-config="currentVersion">1.0.0</strong>
+      </p>
+
+      <h2>1. Responsável pelo Software e Natureza Gratuita</h2>
+      <p>
+        O <strong>JEF 360</strong> é desenvolvido por <span data-config="developerName">Juarez V. S. (Desenvolvedor Independente)</span>, sob titularidade indicada em <span data-config="softwareOwnership">[PREENCHER]</span>. A extensão é permanentemente gratuita, sem anúncios, sem assinaturas e sem qualquer forma de comercialização de dados. Não há vínculo institucional oficial com tribunais ou com o CNJ salvo convênio expresso futuro.
+      </p>
+
+      <h2>2. Finalidade do Tratamento</h2>
+      <p>
+        Os dados exibidos na sessão autenticada do usuário no Sistema PJe são processados exclusivamente para auxiliar a triagem judicial operacional no âmbito dos Juizados Especiais Federais: extração textual de peças e anexos, verificação de requisitos documentais (checklists), conferência de assuntos TPU/CNJ, identificação de pedidos de tutela/prioridade, conferência de referências de prevenção e geração de minutas para revisão humana.
+      </p>
+
+      <h2>3. Categorias de Dados Acessados</h2>
+      <ul>
+        <li><strong>Metadados processuais na página aberta do PJe:</strong> número CNJ, classe judicial, assunto, valor da causa, órgão julgador, etiquetas, indicação de sigilo, justiça gratuita, tutela de urgência e nomes/CPF das partes exibidos na sessão autenticada do usuário.</li>
+        <li><strong>Conteúdo documental do processo aberto:</strong> petição inicial, procurações, documentos de identificação, comprovantes, laudos, certidões e anexos em PDF, imagem ou HTML acessíveis à sessão do usuário.</li>
+        <li><strong>Preferências e credenciais opcionais configuradas pelo usuário:</strong> configurações de interface, regras parametrizáveis e, caso o usuário opte por ativar IA externa, a respectiva chave de API inserida manualmente.</li>
+      </ul>
+
+      <h2>4. Dados Coletados, Armazenamento Local e Retenção</h2>
+      <ul>
+        <li><strong>Ausência de servidor próprio do desenvolvedor:</strong> o JEF 360 não possui servidor backend próprio e não coleta nem recebe cópias de processos judiciais.</li>
+        <li><strong><code>chrome.storage.local</code> e <code>chrome.storage.session</code>:</strong> armazenam apenas preferências do usuário, configurações de módulos e chaves de API opcionais inseridas pelo próprio usuário. Não utilizamos <code>chrome.storage.sync</code>.</li>
+        <li><strong>Cache persistente L2 (IndexedDB via Dexie):</strong> vem <strong>desligado por padrão</strong> (<code>l2PersistentCacheEnabled = false</code>) por minimização LGPD. Se ativado pelo usuário, armazena resultados temporários de extração/OCR localmente na estação com retenção configurável (padrão de 60 minutos) e exclusão integral disponível a qualquer momento pelo botão <em>Limpar Cache Local</em> nas Opções.</li>
+        <li><strong>Telemetria e logs:</strong> o monitor de desempenho opera exclusivamente em memória local durante a sessão (métricas numéricas de latência e contadores). Nenhum dado de telemetria é enviado externamente, e CPFs completos nunca são gravados em logs.</li>
+        <li><strong>Cookies e credenciais do PJe:</strong> a extensão não lê senhas do usuário nem exporta cookies; apenas realiza requisições na mesma origem autenticada (<code>credentials: 'include'</code>) ao domínio oficial do PJe aberto pelo próprio usuário.</li>
+      </ul>
+
+      <h2>5. Processamento Local vs. Transmissões Externas</h2>
+      <p>
+        Todo o núcleo determinístico (regras, regexes, extração PDF via <code>pdfjs-dist</code> e OCR via <code>tesseract.js</code> WASM) executa localmente no navegador do usuário. Existem apenas duas situações em que há comunicação com endereços externos ao PJe, descritas com total transparência técnica:
+      </p>
+      <ol>
+        <li>
+          <strong>Download inicial de modelo de idioma do OCR:</strong> na primeira execução de OCR em português na estação, a biblioteca <code>tesseract.js</code> busca o arquivo público de treinamento de idioma (<code>por.traineddata.gz</code>) no repositório <code>tessdata.projectnaptha.com</code>. Nessa requisição não são enviados documentos, imagens ou dados do processo — apenas é baixado o dicionário de reconhecimento óptico.
+        </li>
+        <li>
+          <strong>Assistente IA opcional (desativado por padrão):</strong> o usuário pode optar por configurar Ollama/LM Studio locais (<code>127.0.0.1</code> / <code>localhost</code>) ou provedores externos (OpenAI ChatGPT, Google Gemini, Anthropic Claude ou endpoint institucional autorizado). Quando ativada IA externa em nuvem:
+          <ul>
+            <li>Processos com segredo de justiça ou qualquer nível de sigilo (<code>secrecyLevel !== 'PUBLICO'</code>) são <strong>estritamente bloqueados</strong> e jamais enviados a provedores externos.</li>
+            <li>Em processos públicos, antes de qualquer envio, o módulo aplica <strong>anonimização LGPD obrigatória</strong> (substituindo nomes das partes, CPF, CNPJ, RG/CNH, e-mail, telefone, endereço/CEP, data de nascimento e dados bancários por marcadores neutros) e remove metadados EXIF de imagens via re-codificação em Canvas.</li>
+          </ul>
+        </li>
+      </ol>
+
+      <h2>6. Compartilhamento de Dados</h2>
+      <p>
+        O JEF 360 não vende, aluga, compartilha ou transfere dados de usuários ou dados processuais a terceiros, anunciantes ou corretoras de dados. O único envio externo possível decorre da ativação explícita e opcional de um provedor de IA configurado pelo próprio usuário com sua própria chave de API, restrito a processos públicos e após anonimização prévia.
+      </p>
+
+      <h2>7. Permissões do Navegador Utilizadas</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Permissão</th>
+              <th>Finalidade técnica efetiva no código</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>sidePanel</code></td>
+              <td>Exibir a interface da extensão no painel lateral nativo do navegador ao lado da aba do PJe.</td>
+            </tr>
+            <tr>
+              <td><code>storage</code></td>
+              <td>Salvar preferências locais, configurações de módulos, cache opcional (desligado por padrão) e chaves de API opcionais inseridas pelo usuário.</td>
+            </tr>
+            <tr>
+              <td><code>offscreen</code></td>
+              <td>Executar tarefas isoladas de extração PDF e OCR em segundo plano sem travar a aba do PJe.</td>
+            </tr>
+            <tr>
+              <td><code>tabs</code></td>
+              <td>Identificar a aba ativa do PJe para isolar o contexto por processo/aba e abrir o painel lateral vinculado.</td>
+            </tr>
+            <tr>
+              <td><code>scripting</code></td>
+              <td>Injetar o script de conteúdo sob demanda quando uma aba compatível do PJe já estava aberta antes da instalação ou recarga da extensão.</td>
+            </tr>
+            <tr>
+              <td><code>host_permissions</code></td>
+              <td>Restrito aos portais PJe/TRFs/CNJ (<code>*.pje.jus.br</code>, <code>*.trf1-6.jus.br</code>, <code>*.cnj.jus.br</code>), IA local (<code>localhost</code>/<code>127.0.0.1</code>) e APIs opcionais de IA configuráveis pelo usuário.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>8. Conformidade com a LGPD, Sigilo Processual e Chrome Web Store</h2>
+      <ul>
+        <li><strong>LGPD (Lei nº 13.709/2018):</strong> minimização, finalidade estrita, anonimização prévia antes de nuvem externa (art. 12), transparência e não retenção desnecessária.</li>
+        <li><strong>Sigilo Processual e Resolução CNJ nº 615/2025:</strong> o JEF 360 não amplia visibilidade de documentos restritos, não realiza atos decisórios automáticos e impede envio externo de processos sigilosos.</li>
+        <li><strong>Chrome Web Store User Data Policy e Limited Use:</strong> o uso de dados obtidos pela extensão limita-se estritamente ao fornecimento e melhoria das funcionalidades visíveis ao usuário na própria extensão. Não utilizamos dados para publicidade, perfilamento, venda ou transferência a terceiros.</li>
+      </ul>
+
+      <h2>9. Direitos dos Titulares e Exclusão de Dados</h2>
+      <p>
+        Como não mantemos banco de dados remoto, o usuário detém controle integral sobre os dados armazenados em seu próprio navegador. É possível limpar todo o cache local a qualquer momento em <em>Opções &gt; Limpar Cache Local</em>, remover chaves de API ou desinstalar a extensão para apagar todos os dados em <code>chrome.storage</code> e IndexedDB. Dúvidas ou solicitações relacionadas à LGPD podem ser enviadas ao canal de contato abaixo.
+      </p>
+
+      <h2>10. Canal de Contato e Atualizações</h2>
+      <p>
+        Contato oficial: <a href="mailto:juarezvs.dev@gmail.com"><span data-config="contactEmail">juarezvs.dev@gmail.com</span></a>.<br />
+        Esta política é pública, dispensa autenticação e pode ser atualizada conforme evoluções técnicas da extensão, sempre indicando a data de vigência no topo desta página.
+      </p>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <strong>JEF 360</strong> — <span data-config="projectSubtitle">Plataforma Modular de Inteligência e Produtividade Judiciária para PJe</span>
+        <p class="muted">Versão atual: <span data-config="currentVersion">1.0.0</span></p>
+      </div>
+      <div>
+        <strong>Documentação</strong>
+        <ul class="footer-links">
+          <li><a href="modulos.html">Módulos</a></li>
+          <li><a href="seguranca.html">Segurança</a></li>
+          <li><a href="changelog.html">Versões</a></li>
+          <li><a href="suporte.html">Suporte</a></li>
+        </ul>
+      </div>
+      <div>
+        <strong>Conformidade</strong>
+        <ul class="footer-links">
+          <li><a href="privacidade.html">Política de Privacidade</a></li>
+          <li><a href="termos.html">Termos de Uso</a></li>
+          <li><a href="mailto:juarezvs.dev@gmail.com"><span data-config="contactEmail">juarezvs.dev@gmail.com</span></a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

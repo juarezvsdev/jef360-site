@@ -1,85 +1,122 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
-
-    <title>JEF 360 - Suíte de Produtividade Judicial</title>
-
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            background: #f1f5f9;
-            color: #1e293b;
-            margin: 0;
-        }
-
-        header {
-            background: #10243e;
-            color: white;
-            padding: 24px;
-            text-align: center;
-        }
-
-        main {
-            max-width: 900px;
-            margin: 60px auto;
-            padding: 30px;
-            text-align: center;
-        }
-
-        h1 {
-            font-size: 42px;
-        }
-
-        .gratuito {
-            color: #15803d;
-            font-weight: bold;
-        }
-
-        a {
-            color: #2563eb;
-        }
-
-        footer {
-            text-align: center;
-            padding: 30px;
-            color: #64748b;
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JEF 360 — Plataforma Modular de Inteligência Judiciária</title>
+  <meta name="description" content="Extensão Chrome/Edge Manifest V3 permanentemente gratuita para apoio à triagem, conferência documental e produtividade nos Juizados Especiais Federais (PJe)." />
+  <meta property="og:title" content="JEF 360 — Plataforma Modular de Inteligência Judiciária" />
+  <meta property="og:description" content="Triagem assistida, leitura silenciosa de autos, conferência de assuntos TPU/CNJ e revisão humana obrigatória. 100% gratuito e sem anúncios." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/png" href="assets/icon-128.png" />
+  <link rel="stylesheet" href="assets/styles.css" />
+  <script src="config.js"></script>
+  <script src="assets/site.js" defer></script>
 </head>
-
 <body>
-    <header>
-        <h2>JEF 360</h2>
-        Suíte de Produtividade Judicial
-    </header>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo principal</a>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="index.html">
+        <img src="assets/icon-128.png" alt="Logo JEF 360" />
+        <span>JEF 360</span>
+      </a>
+      <nav id="nav-links" class="nav-links" aria-label="Navegação principal">
+        <a href="index.html" aria-current="page">Início</a>
+        <a href="modulos.html">Módulos</a>
+        <a href="seguranca.html">Segurança</a>
+        <a href="privacidade.html">Privacidade</a>
+        <a href="termos.html">Termos</a>
+        <a href="changelog.html">Versões</a>
+        <a href="suporte.html">Suporte</a>
+      </nav>
+      <div class="nav-actions">
+        <button id="theme-toggle" type="button" class="btn btn-outline btn-icon" aria-pressed="false">🌙 Modo Escuro</button>
+        <button id="menu-toggle" type="button" class="btn btn-outline btn-icon menu-toggle" aria-expanded="false" aria-controls="nav-links">☰ Menu</button>
+      </div>
+    </div>
+  </header>
 
-    <main>
-        <h1>Inteligência e produtividade judicial</h1>
+  <main id="conteudo">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="pill">100% Gratuito • Sem Anúncios • Sem Comercialização de Dados</span>
+          <h1>Inteligência operacional e conferência documental para o PJe nos JEFs</h1>
+          <p class="lead">
+            O <strong>JEF 360</strong> é uma extensão Manifest V3 para Chrome/Edge que auxilia servidores e magistrados na leitura organizada de autos, conferência de assuntos TPU/CNJ, checklists e minutas de certidão — sempre com <strong>revisão e confirmação humana obrigatória</strong>.
+          </p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="suporte.html#instalacao" data-config="chromeWebStoreUrl" data-config-href>Instalar pela Chrome Web Store</a>
+            <a class="btn btn-outline" href="privacidade.html">Ler Política de Privacidade</a>
+            <a class="btn btn-outline" href="modulos.html">Conhecer Módulos</a>
+          </div>
+          <p class="muted" data-config="institutionalDisclaimer">
+            Projeto independente e permanentemente gratuito. Não possui vínculo institucional oficial com o TRF1, CNJ ou PJe, salvo autorização ou convênio formal futuro.
+          </p>
+        </div>
+        <div class="hero-card">
+          <img src="assets/preview-triagem.svg" alt="Prévia ilustrativa do painel lateral do JEF 360 com dados fictícios" />
+        </div>
+      </div>
+    </section>
 
-        <p>
-            Ferramentas integradas para auxiliar
-            as atividades dos usuários do PJe.
-        </p>
+    <section class="section">
+      <div class="container">
+        <h2>Por que o JEF 360 foi criado</h2>
+        <div class="grid-3">
+          <article class="card">
+            <h3>Regras Determinísticas Primeiro</h3>
+            <p class="muted">
+              Checklists, alertas de tutela, análise de competência JEF Federal, prevenção e assuntos da Tabela Processual Unificada (CNJ) são avaliados por regras declarativas e auditáveis antes de qualquer IA opcional.
+            </p>
+          </article>
+          <article class="card">
+            <h3>Privacidade e Sigilo Processual</h3>
+            <p class="muted">
+              Sem rastreadores, sem anúncios e sem servidores intermediários próprios. Processos com segredo de justiça ou sigilo são estritamente bloqueados de envio a qualquer IA externa em nuvem.
+            </p>
+          </article>
+          <article class="card">
+            <h3>Permanentemente Gratuito</h3>
+            <p class="muted">
+              Não há planos pagos, assinaturas, recursos bloqueados, telemetria comercial ou venda de dados. Toda execução ocorre na estação do usuário autenticado.
+            </p>
+          </article>
+        </div>
 
-        <p class="gratuito">
-            100% gratuito. Hoje e sempre.
-        </p>
+        <div class="notice notice-success">
+          <strong>Transparência sobre processamento local e opcional em nuvem:</strong> a leitura do DOM do PJe, extração de PDFs (<code>pdfjs-dist</code>) e OCR em português (<code>tesseract.js</code> WASM) rodam no navegador do usuário. Na primeira execução de OCR, o Tesseract baixa apenas o arquivo público de idioma <code>por.traineddata.gz</code>. Provedores de IA externos (ChatGPT, Gemini, Claude ou endpoints configurados) são <strong>desativados por padrão</strong> e só operam se ativados pelo usuário em processos públicos, com anonimização LGPD obrigatória prévia.
+        </div>
+      </div>
+    </section>
+  </main>
 
-        <h2>Nossos módulos</h2>
-
-        <p>Triagem Inteligente</p>
-
-        <a href="./privacidade.html">
-            Política de Privacidade
-        </a>
-    </main>
-
-    <footer>
-        &copy; 2026 JEF 360
-    </footer>
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <strong>JEF 360</strong> — <span data-config="projectSubtitle">Plataforma Modular de Inteligência e Produtividade Judiciária para PJe</span>
+        <p class="muted">Versão atual: <span data-config="currentVersion">1.0.0</span> • Desenvolvedor: <span data-config="developerName">Juarez V. S.</span></p>
+        <p class="muted" data-config="institutionalDisclaimer">Projeto independente e permanentemente gratuito.</p>
+      </div>
+      <div>
+        <strong>Documentação</strong>
+        <ul class="footer-links">
+          <li><a href="modulos.html">Módulos do Sistema</a></li>
+          <li><a href="seguranca.html">Práticas de Segurança</a></li>
+          <li><a href="changelog.html">Histórico de Versões</a></li>
+          <li><a href="suporte.html">Suporte e FAQ</a></li>
+        </ul>
+      </div>
+      <div>
+        <strong>Conformidade Legal</strong>
+        <ul class="footer-links">
+          <li><a href="privacidade.html">Política de Privacidade (LGPD)</a></li>
+          <li><a href="termos.html">Termos de Utilização Gratuita</a></li>
+          <li><a href="mailto:juarezvs.dev@gmail.com">Contato: <span data-config="contactEmail">juarezvs.dev@gmail.com</span></a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
 </body>
 </html>

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://juarezvsdev.github.io/jef360-site/sitemap.xml
