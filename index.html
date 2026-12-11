@@ -86,7 +86,7 @@
         </div>
 
         <div class="notice notice-success">
-          <strong>Transparência sobre processamento local e opcional em nuvem:</strong> a leitura do DOM do PJe, extração de PDFs (<code>pdfjs-dist</code>) e OCR em português (<code>tesseract.js</code> WASM) rodam no navegador do usuário. Na primeira execução de OCR, o Tesseract baixa apenas o arquivo público de idioma <code>por.traineddata.gz</code>. Provedores de IA externos (ChatGPT, Gemini, Claude ou endpoints configurados) são <strong>desativados por padrão</strong> e só operam se ativados pelo usuário em processos públicos, com anonimização LGPD obrigatória prévia.
+          <strong>Transparência sobre processamento local e opcional em nuvem:</strong> a leitura do DOM do PJe, extração de PDFs (<code>pdfjs-dist</code>) e OCR em português (<code>tesseract.js</code> WASM com modelo <code>por.traineddata.gz</code> empacotado localmente) rodam integralmente no navegador do usuário. Provedores de IA externos (ChatGPT, Gemini, Claude ou endpoints configurados) são <strong>desativados por padrão</strong> e só operam se ativados pelo usuário em processos públicos, com anonimização LGPD obrigatória prévia.
         </div>
       </div>
     </section>

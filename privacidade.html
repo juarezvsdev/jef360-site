@@ -70,12 +70,9 @@
 
       <h2>5. Processamento Local vs. Transmissões Externas</h2>
       <p>
-        Todo o núcleo determinístico (regras, regexes, extração PDF via <code>pdfjs-dist</code> e OCR via <code>tesseract.js</code> WASM) executa localmente no navegador do usuário. Existem apenas duas situações em que há comunicação com endereços externos ao PJe, descritas com total transparência técnica:
+        Todo o núcleo determinístico (regras, regexes, extração PDF via <code>pdfjs-dist</code>, OCR via <code>tesseract.js</code> WASM e dados de idioma <code>por.traineddata.gz</code>) executa 100% localmente no navegador do usuário, sem downloads de código ou modelos externos. A única comunicação externa possível ocorre exclusivamente por iniciativa explícita do usuário:
       </p>
-      <ol>
-        <li>
-          <strong>Download inicial de modelo de idioma do OCR:</strong> na primeira execução de OCR em português na estação, a biblioteca <code>tesseract.js</code> busca o arquivo público de treinamento de idioma (<code>por.traineddata.gz</code>) no repositório <code>tessdata.projectnaptha.com</code>. Nessa requisição não são enviados documentos, imagens ou dados do processo — apenas é baixado o dicionário de reconhecimento óptico.
-        </li>
+      <ul>
         <li>
           <strong>Assistente IA opcional (desativado por padrão):</strong> o usuário pode optar por configurar Ollama/LM Studio locais (<code>127.0.0.1</code> / <code>localhost</code>) ou provedores externos (OpenAI ChatGPT, Google Gemini, Anthropic Claude ou endpoint institucional autorizado). Quando ativada IA externa em nuvem:
           <ul>
@@ -83,7 +80,7 @@
             <li>Em processos públicos, antes de qualquer envio, o módulo aplica <strong>anonimização LGPD obrigatória</strong> (substituindo nomes das partes, CPF, CNPJ, RG/CNH, e-mail, telefone, endereço/CEP, data de nascimento e dados bancários por marcadores neutros) e remove metadados EXIF de imagens via re-codificação em Canvas.</li>
           </ul>
         </li>
-      </ol>
+      </ul>
 
       <h2>6. Compartilhamento de Dados</h2>
       <p>
@@ -107,10 +104,6 @@
             <tr>
               <td><code>storage</code></td>
               <td>Salvar preferências locais, configurações de módulos, cache opcional (desligado por padrão) e chaves de API opcionais inseridas pelo usuário.</td>
-            </tr>
-            <tr>
-              <td><code>offscreen</code></td>
-              <td>Executar tarefas isoladas de extração PDF e OCR em segundo plano sem travar a aba do PJe.</td>
             </tr>
             <tr>
               <td><code>tabs</code></td>
